@@ -1,0 +1,160 @@
+﻿{
+    "generated_at":  "2026-12-03T12:40:55.055Z",
+    "repository":  "https://github.com/colinhacks/zod",
+    "base_commit":  "9758cb66f47e82328f80ca59974dad0707f9ed48",
+    "harbor_version":  "0.25.x",
+    "tasks_requested":  5,
+    "tasks_generated":  5,
+    "suite_metrics":  {
+                          "total":  5,
+                          "verified_pass":  0,
+                          "static_passed":  5,
+                          "needs_review":  0,
+                          "executed_count":  0,
+                          "avg_quality_score":  60,
+                          "avg_static_quality_pct":  100,
+                          "high_quality_95_plus":  0,
+                          "categories":  {
+                                             "feature":  1,
+                                             "api_extension":  1,
+                                             "behavior_change":  1,
+                                             "schema_rule":  1,
+                                             "composition":  1
+                                         },
+                          "difficulties":  {
+                                               "easy":  1,
+                                               "medium":  3,
+                                               "hard":  1
+                                           },
+                          "unique_target_modules":  5,
+                          "wall_ms":  450,
+                          "orchestrator":  "@langchain/langgraph"
+                      },
+    "tasks":  [
+                  {
+                      "folder":  "task-1-add-numeric-range-clamp-combinator-in-compile-im",
+                      "task_id":  "TASK-1",
+                      "title":  "Add numeric range clamp combinator in compile: Implement a strict finite-number `clamp` transformation helper in packages/zod/src/compile.ts preserving",
+                      "category":  "feature",
+                      "quality_score":  60,
+                      "status":  "STATIC_CHECKS_PASSED",
+                      "verification":  {
+                                           "ok":  false,
+                                           "executed":  false,
+                                           "verdict":  "UNSUPPORTED_RUNTIME",
+                                           "reason":  "Could not detect a Python or Node.js test runner for these test files.",
+                                           "ms":  29
+                                       },
+                      "mutation":  {
+                                       "executed":  false,
+                                       "killed":  false,
+                                       "mutant_file":  "packages/zod/src/compile.ts",
+                                       "reason":  "Could not detect a Python or Node.js test runner for these test files."
+                                   },
+                      "harbor_commands":  {
+                                              "nop":  "harbor run -p \"samples/zod-tasks/task-1-add-numeric-range-clamp-combinator-in-compile-im\" -a nop -k 1 -o \"samples/zod-tasks/runs/task-1-add-numeric-range-clamp-combinator-in-compile-im/nop\" --no-delete -y",
+                                              "oracle":  "harbor run -p \"samples/zod-tasks/task-1-add-numeric-range-clamp-combinator-in-compile-im\" -a oracle -k 1 -o \"samples/zod-tasks/runs/task-1-add-numeric-range-clamp-combinator-in-compile-im/oracle\" --no-delete -y"
+                                          }
+                  },
+                  {
+                      "folder":  "task-2-add-summary-metrics-aggregator-for-parsed-record",
+                      "task_id":  "TASK-2",
+                      "title":  "Add summary metrics aggregator for parsed records in external: Add `gatherRecordMetricsStats` summary aggregation helper in packages/zod/src/v3/external.ts",
+                      "category":  "api_extension",
+                      "quality_score":  60,
+                      "status":  "STATIC_CHECKS_PASSED",
+                      "verification":  {
+                                           "ok":  false,
+                                           "executed":  false,
+                                           "verdict":  "UNSUPPORTED_RUNTIME",
+                                           "reason":  "Could not detect a Python or Node.js test runner for these test files.",
+                                           "ms":  23
+                                       },
+                      "mutation":  {
+                                       "executed":  false,
+                                       "killed":  false,
+                                       "mutant_file":  "packages/zod/src/v3/external.ts",
+                                       "reason":  "Could not detect a Python or Node.js test runner for these test files."
+                                   },
+                      "harbor_commands":  {
+                                              "nop":  "harbor run -p \"samples/zod-tasks/task-2-add-summary-metrics-aggregator-for-parsed-record\" -a nop -k 1 -o \"samples/zod-tasks/runs/task-2-add-summary-metrics-aggregator-for-parsed-record/nop\" --no-delete -y",
+                                              "oracle":  "harbor run -p \"samples/zod-tasks/task-2-add-summary-metrics-aggregator-for-parsed-record\" -a oracle -k 1 -o \"samples/zod-tasks/runs/task-2-add-summary-metrics-aggregator-for-parsed-record/oracle\" --no-delete -y"
+                                          }
+                  },
+                  {
+                      "folder":  "task-3-add-rate-window-quota-policy-helper-in-errors-im",
+                      "task_id":  "TASK-3",
+                      "title":  "Add rate-window quota policy helper in errors: Implement configurable window allowance policy evaluation helper in packages/zod/src/v3/errors.ts preserving",
+                      "category":  "behavior_change",
+                      "quality_score":  60,
+                      "status":  "STATIC_CHECKS_PASSED",
+                      "verification":  {
+                                           "ok":  false,
+                                           "executed":  false,
+                                           "verdict":  "UNSUPPORTED_RUNTIME",
+                                           "reason":  "Could not detect a Python or Node.js test runner for these test files.",
+                                           "ms":  30
+                                       },
+                      "mutation":  {
+                                       "executed":  false,
+                                       "killed":  false,
+                                       "mutant_file":  "packages/zod/src/v3/errors.ts",
+                                       "reason":  "Could not detect a Python or Node.js test runner for these test files."
+                                   },
+                      "harbor_commands":  {
+                                              "nop":  "harbor run -p \"samples/zod-tasks/task-3-add-rate-window-quota-policy-helper-in-errors-im\" -a nop -k 1 -o \"samples/zod-tasks/runs/task-3-add-rate-window-quota-policy-helper-in-errors-im/nop\" --no-delete -y",
+                                              "oracle":  "harbor run -p \"samples/zod-tasks/task-3-add-rate-window-quota-policy-helper-in-errors-im\" -a oracle -k 1 -o \"samples/zod-tasks/runs/task-3-add-rate-window-quota-policy-helper-in-errors-im/oracle\" --no-delete -y"
+                                          }
+                  },
+                  {
+                      "folder":  "task-4-add-deterministic-ratio-computation-helper-in-in",
+                      "task_id":  "TASK-4",
+                      "title":  "Add deterministic ratio computation helper in index: Implement safe ratio quotient helper rejecting zero divisors and non-finite operands in",
+                      "category":  "schema_rule",
+                      "quality_score":  60,
+                      "status":  "STATIC_CHECKS_PASSED",
+                      "verification":  {
+                                           "ok":  false,
+                                           "executed":  false,
+                                           "verdict":  "UNSUPPORTED_RUNTIME",
+                                           "reason":  "Could not detect a Python or Node.js test runner for these test files.",
+                                           "ms":  24
+                                       },
+                      "mutation":  {
+                                       "executed":  false,
+                                       "killed":  false,
+                                       "mutant_file":  "packages/mini/src/index.ts",
+                                       "reason":  "Could not detect a Python or Node.js test runner for these test files."
+                                   },
+                      "harbor_commands":  {
+                                              "nop":  "harbor run -p \"samples/zod-tasks/task-4-add-deterministic-ratio-computation-helper-in-in\" -a nop -k 1 -o \"samples/zod-tasks/runs/task-4-add-deterministic-ratio-computation-helper-in-in/nop\" --no-delete -y",
+                                              "oracle":  "harbor run -p \"samples/zod-tasks/task-4-add-deterministic-ratio-computation-helper-in-in\" -a oracle -k 1 -o \"samples/zod-tasks/runs/task-4-add-deterministic-ratio-computation-helper-in-in/oracle\" --no-delete -y"
+                                          }
+                  },
+                  {
+                      "folder":  "task-5-add-structured-whitespace-label-formatter-in-ind",
+                      "task_id":  "TASK-5",
+                      "title":  "Add structured whitespace/label formatter in index: Implement normalized prefix-aware value formatting helper in packages/zod/src/index.ts preserving existing",
+                      "category":  "composition",
+                      "quality_score":  60,
+                      "status":  "STATIC_CHECKS_PASSED",
+                      "verification":  {
+                                           "ok":  false,
+                                           "executed":  false,
+                                           "verdict":  "UNSUPPORTED_RUNTIME",
+                                           "reason":  "Could not detect a Python or Node.js test runner for these test files.",
+                                           "ms":  13
+                                       },
+                      "mutation":  {
+                                       "executed":  false,
+                                       "killed":  false,
+                                       "mutant_file":  "packages/zod/src/index.ts",
+                                       "reason":  "Could not detect a Python or Node.js test runner for these test files."
+                                   },
+                      "harbor_commands":  {
+                                              "nop":  "harbor run -p \"samples/zod-tasks/task-5-add-structured-whitespace-label-formatter-in-ind\" -a nop -k 1 -o \"samples/zod-tasks/runs/task-5-add-structured-whitespace-label-formatter-in-ind/nop\" --no-delete -y",
+                                              "oracle":  "harbor run -p \"samples/zod-tasks/task-5-add-structured-whitespace-label-formatter-in-ind\" -a oracle -k 1 -o \"samples/zod-tasks/runs/task-5-add-structured-whitespace-label-formatter-in-ind/oracle\" --no-delete -y"
+                                          }
+                  }
+              ]
+}

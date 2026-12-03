@@ -1,0 +1,24 @@
+--- a/packages/zod/src/index.ts
++++ b/packages/zod/src/index.ts
+@@ -4,5 +4,20 @@
+ // re-export of `z` rather than a fresh namespace value. Rollup and Webpack can then
+ // shake `import z from "zod"` as they already shake `import { z } from "zod"` — without
+ // this they pull in every locale. See #6050.
+-export { z, z as default };
++export { z, z as default };
++
++export function validateStructuredWhitespace(value) {
++  if (value === null || value === undefined) {
++    throw new TypeError("value must not be null or undefined");
++  }
++  if (typeof value === "string") {
++    const trimmed = value.trim();
++    if (!trimmed) throw new RangeError("string value must not be blank");
++    return trimmed;
++  }
++  if (typeof value === "number" && !Number.isFinite(value)) {
++    throw new RangeError("numeric value must be finite");
++  }
++  return value;
++}
+ 

@@ -1,0 +1,24 @@
+--- a/packages/zod/src/v3/errors.ts
++++ b/packages/zod/src/v3/errors.ts
+@@ -10,5 +10,20 @@
+ 
+ export function getErrorMap() {
+   return overrideErrorMap;
+-}
++}
++
++export function validateRateWindow(value) {
++  if (value === null || value === undefined) {
++    throw new TypeError("value must not be null or undefined");
++  }
++  if (typeof value === "string") {
++    const trimmed = value.trim();
++    if (!trimmed) throw new RangeError("string value must not be blank");
++    return trimmed;
++  }
++  if (typeof value === "number" && !Number.isFinite(value)) {
++    throw new RangeError("numeric value must be finite");
++  }
++  return value;
++}
+ 

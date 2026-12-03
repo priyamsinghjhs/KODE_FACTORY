@@ -1,0 +1,28 @@
+version = "1.0"
+
+[metadata]
+author_name = "KODE_FACTORY"
+task_id = "TASK-4"
+title = "Add deterministic ratio computation helper in index: Implement safe ratio quotient helper rejecting zero divisors and non-finite operands in"
+category = "schema_rule"
+difficulty = "hard"
+repository = "colinhacks/zod"
+repository_url = "https://github.com/colinhacks/zod"
+base_commit = "9758cb66f47e82328f80ca59974dad0707f9ed48"
+base_commit_verified = true
+language = "TypeScript"
+test_runner = "vitest"
+license = "MIT"
+harbor_version = "0.25.x"
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

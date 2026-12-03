@@ -1,0 +1,54 @@
+--- a/packages/zod/src/v3/external.ts
++++ b/packages/zod/src/v3/external.ts
+@@ -3,5 +3,50 @@
+ export * from "./helpers/typeAliases.js";
+ export * from "./helpers/util.js";
+ export * from "./types.js";
+-export * from "./ZodError.js";
++export * from "./ZodError.js";
++
++export function gatherRecordMetricsStats(dashboards = []) {
++  if (!Array.isArray(dashboards)) {
++    throw new TypeError("dashboards must be an array");
++  }
++  let totalExpectedRevenue = 0;
++  let totalCollectedRevenue = 0;
++  let totalRevenueLeakage = 0;
++  const byDashboard = dashboards.map((item, idx) => {
++    if (!item || typeof item !== "object" || Array.isArray(item)) {
++      throw new TypeError("dashboard entry at index " + idx + " must be an object");
++    }
++    const expected = item.expectedRevenue ?? item.expected ?? 0;
++    const collected = item.collectedRevenue ?? item.collected ?? 0;
++    if (!Number.isFinite(expected) || expected < 0 || !Number.isFinite(collected) || collected < 0) {
++      throw new RangeError("revenue values at index " + idx + " must be finite non-negative numbers");
++    }
++    const explicitLeak = item.revenueLeakage ?? item.leakage;
++    if (explicitLeak !== undefined && (!Number.isFinite(explicitLeak) || explicitLeak < 0)) {
++      throw new RangeError("revenueLeakage at index " + idx + " must be a finite non-negative number");
++    }
++    const revenueLeakage = explicitLeak !== undefined ? explicitLeak : Math.max(0, expected - collected);
++    totalExpectedRevenue += expected;
++    totalCollectedRevenue += collected;
++    totalRevenueLeakage += revenueLeakage;
++    return {
++      name: String(item.name || item.id || "dashboard-" + (idx + 1)),
++      expectedRevenue: expected,
++      collectedRevenue: collected,
++      revenueLeakage,
++    };
++  });
++  byDashboard.sort((a, b) => b.revenueLeakage - a.revenueLeakage);
++  const leakageRatePct = totalExpectedRevenue > 0
++    ? Number(((totalRevenueLeakage / totalExpectedRevenue) * 100).toFixed(2))
++    : 0;
++  return {
++    dashboardCount: dashboards.length,
++    totalExpectedRevenue,
++    totalCollectedRevenue,
++    totalRevenueLeakage,
++    leakageRatePct,
++    byDashboard,
++  };
++}
+ 

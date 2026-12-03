@@ -1,0 +1,36 @@
+name = "veriforge"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Workers AI: open-source models with no API key. Billed to your account; 10,000 Neurons/day are free.
+[ai]
+binding = "AI"
+
+[vars]
+DEFAULT_PROVIDER = "workers-ai"
+# Automatic zero-install fallback to VeriForge's Built-in Deterministic AI Agent if Workers AI / Tunnel is unavailable:
+BUILTIN_AGENT_FALLBACK = "1"
+# AI_MODEL = "@cf/zai-org/glm-4.7-flash"   # optional: pin one model (default chain: GLM-4.7-Flash, Qwen3-30B-A3B, Gemma 4)
+# Optional free fallback on your own PC (Ollama + cloudflared tunnel), used automatically when the free Neurons run out:
+# CUSTOM_LLM_BASE_URL = "https://your-tunnel.trycloudflare.com/v1"
+# CUSTOM_LLM_MODEL = "qwen2.5-coder:7b"
+# MAX_ZIP_MB = "25"   # Workers have 128 MB of memory; bigger repos should use the GitHub URL option
+
+# Secrets (never put these in this file). Set each with:  npx wrangler secret put NAME
+#   APP_PASSWORD     login password for the whole app (strongly recommended; username is "veriforge" or APP_USER)
+#   TUNNEL_TOKEN     optional manual token for the PC launcher (if omitted, the web UI auto-generates one via STATE KV)
+#   GITHUB_TOKEN     optional, lifts GitHub rate limits and allows private repos for everyone
+#   GEMINI_API_KEY / GROQ_API_KEY / HF_TOKEN   optional hosted providers
+
+# KV namespace so the first-time PC setup and `veriforge-local` can register your PC tunnel URL automatically:
+#   npx wrangler kv namespace create STATE
+# [[kv_namespaces]]
+# binding = "STATE"
+# id = "<your-kv-namespace-id>"
+
+# Serverless SQLite database (Cloudflare D1) for persisting Tunnel config, Task Catalog, Eval runs & metadata:
+#   npx wrangler d1 create veriforge-db
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "veriforge-db"
+# database_id = "<your-d1-database-id>"

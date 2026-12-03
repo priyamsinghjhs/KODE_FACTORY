@@ -1,0 +1,16 @@
+--- a/packages/mini/src/index.ts
++++ b/packages/mini/src/index.ts
+@@ -1,2 +1,12 @@
+-export * from "zod/mini";
++export * from "zod/mini";
++
++export function safeDivide(numerator, denominator) {
++  if (!Number.isFinite(numerator) || !Number.isFinite(denominator)) {
++    throw new TypeError("safeDivide operands must be finite numbers");
++  }
++  if (denominator === 0) {
++    throw new RangeError("denominator must not be zero");
++  }
++  return numerator / denominator;
++}
+ 

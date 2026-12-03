@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.log
+harbor-output/
+harbor-runs/
+harbor-zod-tasks/
+.DS_Store
+Thumbs.db

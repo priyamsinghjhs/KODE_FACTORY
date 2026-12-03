@@ -1,0 +1,28 @@
+{
+  "name": "veriforge-cloudflare",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "veriforge-local": "bin/local-llm.mjs",
+    "kode-factory-zod": "bin/kode-factory-zod.mjs"
+  },
+  "description": "KODE_FACTORY coding-task factory for Innodata AI Hackathon Track 1 (colinhacks/zod + Harbor 0.25.x + Cloudflare Workers)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "local": "node bin/local-llm.mjs",
+    "factory:zod": "node bin/kode-factory-zod.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.1",
+    "@langchain/langgraph": "^1.7.7"
+  }
+}
